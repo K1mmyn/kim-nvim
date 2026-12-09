@@ -8,6 +8,11 @@ local state = {
     }
 }
 
+
+
+
+
+
 local function open_floating_terminal(opts)
     opts = opts or {}
     local width = opts.width or math.floor(vim.o.columns * 0.8)

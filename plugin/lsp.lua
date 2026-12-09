@@ -82,26 +82,26 @@ vim.api.nvim_create_autocmd('LspAttach', {
     end,
 })
 local caps = require("cmp_nvim_lsp").default_capabilities()
-vim.lsp.config['luals'] = {
-    cmd = { 'lua-language-server' },
-    filetypes = { 'lua' },
-    root_markers = { { '.luarc.json', '.luarc.jsonc' }, '.git' },
+
+vim.lsp.config["luals"] = {
+    cmd = { "lua-language-server" },
+    filetypes = { "lua" },
+    root_markers = { { ".luarc.json", ".luarc.jsonc" }, ".git" },
     capabilities = caps,
     settings = {
         Lua = {
-            runtime = { version = 'LuaJIT' },
-            diagnostics = { globals = { 'vim' } },
+            runtime = { version = "LuaJIT" },
+            diagnostics = { globals = { "vim" } },
             workspace = {
                 checkThirdParty = false,
-                library = vim.list_extend(
-                    vim.api.nvim_get_runtime_file('', true),
-                    { '/home/tony/repos/oxwm/templates' }
-                ),
+                library = vim.api.nvim_get_runtime_file("", true),
             },
             telemetry = { enable = false },
         },
     },
 }
+
+vim.lsp.enable("luals")
 
 vim.lsp.config['cssls'] = {
     cmd = { 'vscode-css-language-server', '--stdio' },
@@ -132,8 +132,8 @@ vim.lsp.config['phpls'] = {
 vim.lsp.config['ts_ls'] = {
     cmd = { 'typescript-language-server', '--stdio' },
     filetypes = {
-        'javascript', 'javascriptreact', 'javascript.jsx',
-        'typescript', 'typescriptreact', 'typescript.tsx',
+        'javascript', 'javascriptreact',
+        'typescript', 'typescriptreact',
     },
     root_markers = { 'package.json', 'tsconfig.json', 'jsconfig.json', '.git' },
     capabilities = caps,
@@ -221,7 +221,7 @@ vim.lsp.config['serve_d'] = {
 }
 
 vim.lsp.config['jsonls'] = {
-    cmd = { 'vscode-json-languageserver', '--stdio' },
+    cmd = { 'vscode-json-language-server', '--stdio' },
     filetypes = { 'json', 'jsonc' },
     root_markers = { 'package.json', '.git', 'config.jsonc' },
     capabilities = caps,

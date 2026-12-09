@@ -14,4 +14,8 @@ return {
     "mbbill/undotree",
     "ojroques/vim-oscyank",
     "captbaritone/better-indent-support-for-php-with-html",
+    "sindrets/diffview.nvim",
+    "nvim-tree/nvim-tree.lua",
+    "nvim-tree/nvim-web-devicons",
+    "kkrampis/codex.nvim",
 }

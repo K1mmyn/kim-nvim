@@ -18,4 +18,5 @@ return {
     "nvim-tree/nvim-tree.lua",
     "nvim-tree/nvim-web-devicons",
     "kkrampis/codex.nvim",
+    "rose-pine/neovim",
 }

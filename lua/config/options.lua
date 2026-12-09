@@ -21,10 +21,10 @@ set.background = "dark"
 set.signcolumn = "yes"
 
 -- cursor line
-set.cursorline = true
+set.cursorline = false
 
 -- 80th column
-set.colorcolumn = "80"
+set.colorcolumn = ""
 
 -- clipboard
 set.clipboard:append("unnamedplus")
@@ -53,3 +53,21 @@ set.incsearch = true
 
 -- faster cursor hold
 set.updatetime = 50
+
+-- Flash the cursor line after moving
+vim.api.nvim_create_autocmd("CursorMoved", {
+    group = vim.api.nvim_create_augroup("FlashCursorLine", { clear = true }),
+    callback = function()
+        local win = vim.api.nvim_get_current_win()
+        local move = vim.uv.hrtime()
+
+        vim.w[win].cursorline_move = move
+        vim.wo[win].cursorline = true
+
+        vim.defer_fn(function()
+            if vim.api.nvim_win_is_valid(win) and vim.w[win].cursorline_move == move then
+                vim.wo[win].cursorline = false
+            end
+        end, 300)
+    end,
+})
